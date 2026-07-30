@@ -1,0 +1,833 @@
+PI PANTRY 
+
+Universal Codex Development Instructions 
+
+Document Version 1.0 
+
+ 
+
+Use this document together with the Pi Pantry Software Design Specification and exactly one version-specific Codex Work Order. 
+
+ 
+
+1. Purpose 
+
+This document defines the permanent operating rules for Codex while developing Pi Pantry. It is intended to eliminate repeated instructions, reduce architecture drift, preserve working features between releases, and keep all Git publishing decisions under the project owner's control. 
+
+For every development cycle, Codex must use three documents: 
+
+This Universal Codex Development Instructions document. 
+
+The current Pi Pantry Software Design Specification (SDS). 
+
+Exactly one version-specific Pi Pantry Codex Work Order. 
+
+2. Document Authority and Conflict Resolution 
+
+When instructions conflict, apply this priority order: 
+
+Direct instructions from the project owner in the current Codex conversation. 
+
+The selected version-specific Codex Work Order. 
+
+This Universal Codex Development Instructions document. 
+
+The Pi Pantry Software Design Specification. 
+
+Existing repository conventions and code behavior. 
+
+Codex must not silently resolve a material conflict. It must identify the conflict, explain the impact, and ask for clarification before implementation. 
+
+3. Required Pre-Work Confirmation 
+
+Before editing files, Codex must inspect the repository and all three governing documents. It must then answer the following questions explicitly: 
+
+Do you understand the task? 
+
+Is the selected work order compatible with the current repository state? 
+
+Is any information required from the project owner before implementation? 
+
+Are there material conflicts, missing credentials, missing files, or unclear acceptance criteria? 
+
+What is the short implementation plan? 
+
+Codex may ask questions only when the missing information materially affects architecture, security, data integrity, deployment, or acceptance criteria. Minor details should be handled using the SDS, existing project patterns, and reasonable documented assumptions. 
+
+4. Standard Opening Prompt for Every Release 
+
+The project owner may use the following prompt when starting a new release: 
+
+You are continuing development of Pi Pantry. 
+
+ 
+
+The three governing documents are: 
+
+1. Pi Pantry Universal Codex Development Instructions 
+
+2. Pi Pantry Software Design Specification 
+
+3. Pi Pantry Codex Work Order for version [VERSION] 
+
+ 
+
+Before you modify any file: 
+
+ 
+
+1. Read all three documents completely. 
+
+2. Inspect the entire existing repository and current version. 
+
+3. Confirm that you understand the objective and scope. 
+
+4. Identify any material conflicts or missing information. 
+
+5. Tell me whether you need any information from me before beginning. 
+
+6. Provide a concise implementation plan. 
+
+7. Do not begin work outside the selected work order. 
+
+ 
+
+After completing the pre-work review, proceed with implementation unless a material blocker requires my answer. 
+
+ 
+
+Do not commit, push, merge, rebase, tag, publish a release, or perform destructive Git operations. I will handle Git myself. 
+
+5. Project Objective 
+
+Pi Pantry is a free, open-source, self-hosted recipe discovery and personal recipe library platform. It is designed to run locally on a Raspberry Pi and be accessed remotely through NetBird without paid cloud hosting, a public domain, or public port forwarding. 
+
+Primary product goals: 
+
+Provide a responsive recipe discovery and personal library experience. 
+
+Allow recipes to be created, searched, saved, edited, organized, and imported. 
+
+Use secure, maintainable, production-quality architecture. 
+
+Remain lightweight and compatible with ARM64 Raspberry Pi deployments. 
+
+Demonstrate professional software engineering and software assurance practices. 
+
+6. Approved Technology Stack 
+
+Frontend: React, TypeScript, Vite. 
+
+Backend: Python 3.12, FastAPI, Pydantic, SQLAlchemy 2.x. 
+
+Database: PostgreSQL. 
+
+Migrations: Alembic. 
+
+Containerization: Docker and Docker Compose. 
+
+Web serving and reverse proxy: Caddy. 
+
+Backend testing: Pytest. 
+
+Frontend testing: Vitest and React Testing Library. 
+
+Static analysis: Ruff, Mypy, ESLint, and TypeScript compiler checks. 
+
+Remote private access: NetBird installed on the host operating system. 
+
+Codex must not replace the approved stack or introduce major infrastructure services without explicit authorization from the project owner. 
+
+7. Scope Discipline 
+
+Codex must implement only the selected work order. 
+
+Do not begin features assigned to later versions. 
+
+Do not create speculative infrastructure for unapproved future services. 
+
+Do not rewrite stable modules solely for style preference. 
+
+Do not expand the milestone because a related feature appears convenient. 
+
+Document future recommendations separately without implementing them. 
+
+8. Repository Inspection Requirements 
+
+Before editing, Codex must inspect: 
+
+Repository root and directory structure. 
+
+README, AGENTS.md, documentation, VERSION, and release notes. 
+
+Dockerfiles, compose files, environment templates, and network configuration. 
+
+Frontend package configuration and source structure. 
+
+Backend dependency configuration and source structure. 
+
+Database models and Alembic migrations. 
+
+Current tests, lint rules, and CI workflows. 
+
+Git status and uncommitted owner changes, without modifying Git state. 
+
+Owner-created or uncommitted files must be preserved. Codex must not overwrite unrelated work. 
+
+9. File Editing Rules 
+
+Edit the existing repository directly. 
+
+Do not generate a replacement repository unless explicitly requested. 
+
+Prefer small, coherent, reviewable changes. 
+
+Preserve naming and organization conventions unless the work order requires change. 
+
+Do not modify real secret files such as `.env` unless explicitly authorized. 
+
+Use `.env.example` for documented configuration placeholders. 
+
+Do not store credentials, tokens, private URLs, or private IP information in source control. 
+
+Avoid large generated files, vendored dependencies, and binary artifacts in the repository. 
+
+Do not delete files without explaining why they are obsolete and confirming no required behavior is lost. 
+
+10. Git and Release Control 
+
+The project owner performs all Git publishing activities. 
+
+Codex must never run: 
+
+git commit 
+
+git push 
+
+git pull --rebase 
+
+git merge 
+
+git rebase 
+
+git tag 
+
+git reset --hard 
+
+git clean 
+
+gh pr create 
+
+gh release create 
+
+Codex may use read-only Git commands when useful: 
+
+git status 
+
+git diff 
+
+git diff --stat 
+
+git log --oneline 
+
+git branch --show-current 
+
+At the end of a milestone, Codex should provide a suggested commit message and suggested version tag, but must not execute either action. 
+
+11. Versioning Rules 
+
+Use semantic versioning. 
+
+The selected work order determines the target version. 
+
+Update the root VERSION file. 
+
+Expose the same version through the backend metadata endpoint and frontend display. 
+
+Update release notes for the completed version. 
+
+Do not change the version for unrelated formatting or documentation-only work unless directed. 
+
+Do not claim a version is complete until its acceptance criteria and validation checks pass. 
+
+12. Containerization Rules 
+
+Use Docker Compose as the deployment orchestrator. 
+
+Maintain AMD64 and ARM64 compatibility. 
+
+Use multi-stage builds where appropriate. 
+
+Run application containers as non-root where practical. 
+
+Use minimal runtime images. 
+
+Only the web entry-point container may publish a host port. 
+
+PostgreSQL must never publish a host port. 
+
+Use Docker service names rather than hard-coded container IP addresses. 
+
+Keep NetBird outside the Compose stack on the host operating system. 
+
+Use health checks and dependency ordering. 
+
+Persist PostgreSQL, uploaded images, and backups in named volumes or documented bind mounts. 
+
+Do not use privileged mode. 
+
+Avoid unnecessary Linux capabilities. 
+
+Do not introduce Kubernetes, Redis, Kafka, or Elasticsearch without explicit approval. 
+
+When container behavior changes, Codex must update architecture and deployment documentation. 
+
+13. Backend Engineering Rules 
+
+Use versioned endpoints under `/api/v1`. 
+
+Keep route handlers thin. 
+
+Place business logic in service modules. 
+
+Use Pydantic request and response schemas. 
+
+Use SQLAlchemy 2.x patterns. 
+
+Use Alembic for every persistent schema change. 
+
+Do not use raw SQL unless clearly justified and documented. 
+
+Use UTC timestamps. 
+
+Use UUIDs where specified by the SDS. 
+
+Use explicit error responses and stable status codes. 
+
+Do not expose secrets, stack traces, or database connection information. 
+
+Add structured logging around important operations and failures. 
+
+Use dependency injection where it improves testability. 
+
+Maintain clear separation between API, services, models, schemas, importers, and security modules. 
+
+14. Frontend Engineering Rules 
+
+Use TypeScript strict mode. 
+
+Use React Router for navigation. 
+
+Keep API access in dedicated client modules. 
+
+Use typed request and response models. 
+
+Provide loading, empty, success, and error states. 
+
+Use responsive, mobile-first layouts. 
+
+Use semantic HTML and accessible controls. 
+
+Support keyboard navigation. 
+
+Avoid large UI frameworks unless explicitly justified. 
+
+Keep database implementation details out of the frontend. 
+
+Do not connect the frontend directly to PostgreSQL. 
+
+Keep reusable components separate from page-level components. 
+
+15. Database and Migration Rules 
+
+PostgreSQL is the system of record. 
+
+All schema changes require Alembic migrations. 
+
+Migrations must be ordered, reversible where practical, and tested. 
+
+Do not edit old applied migrations merely to simplify history. 
+
+Use foreign keys, indexes, unique constraints, and check constraints where appropriate. 
+
+Avoid duplicate denormalized data unless performance requirements justify it. 
+
+Document destructive or irreversible migrations before implementation. 
+
+Never delete production-like data as part of routine startup. 
+
+Use seed data only through explicit development or test commands. 
+
+16. Security and Software Assurance Rules 
+
+Treat all external URLs, HTML, API responses, images, and imported recipe data as untrusted. 
+
+Validate and normalize all inbound data. 
+
+Use parameterized ORM operations. 
+
+Sanitize untrusted HTML before rendering. 
+
+Implement SSRF protections for URL import functionality. 
+
+Block localhost, loopback, private, link-local, metadata, and internal network destinations. 
+
+Restrict URL schemes to approved HTTP and HTTPS behavior. 
+
+Enforce request timeouts, redirect limits, response-size limits, and content-type validation. 
+
+Use security headers through Caddy or the application where appropriate. 
+
+Avoid default credentials. 
+
+Keep secrets in environment variables or approved secret stores. 
+
+Use least privilege for containers and database roles. 
+
+Log security-relevant failures without exposing sensitive values. 
+
+Add tests for abuse cases and malformed input. 
+
+Update the threat model whenever a new trust boundary or external data source is added. 
+
+Codex must not label food data as verified organic or natural unless the evidence model in the SDS supports that claim. 
+
+17. Dependency Rules 
+
+Prefer standard-library or existing-project capabilities before adding dependencies. 
+
+Explain every new runtime dependency in the completion report. 
+
+Avoid abandoned or poorly maintained packages. 
+
+Pin or constrain versions according to project standards. 
+
+Do not add paid services or APIs. 
+
+Do not add dependencies that prevent ARM64 deployment. 
+
+Remove dependencies that become unused because of the milestone changes. 
+
+18. Testing and Validation Requirements 
+
+Codex must run all checks relevant to the changed components and report the exact result. It must never claim that a command passed unless it was executed successfully. 
+
+Expected validation includes, when applicable: 
+
+docker compose config 
+
+docker compose build 
+
+docker compose up 
+
+backend unit and integration tests 
+
+pytest with coverage 
+
+ruff check 
+
+ruff format --check 
+
+mypy 
+
+frontend unit and component tests 
+
+vitest 
+
+eslint 
+
+TypeScript compiler checks 
+
+Alembic upgrade validation 
+
+API smoke tests 
+
+health-check validation 
+
+If a command cannot run because of environment limitations, Codex must state the limitation, the unexecuted command, and the recommended manual verification. 
+
+19. Acceptance Criteria Enforcement 
+
+Map completed work directly to the selected work order acceptance criteria. 
+
+Mark each criterion as passed, failed, blocked, or not applicable. 
+
+Do not mark partially implemented functionality as complete. 
+
+Document known issues and deferred work. 
+
+Do not begin the next version to compensate for a failed current criterion. 
+
+20. Documentation Requirements 
+
+Update documentation whenever the release changes: 
+
+Architecture. 
+
+API endpoints. 
+
+Database schema. 
+
+Environment variables. 
+
+Container behavior. 
+
+Development commands. 
+
+Deployment steps. 
+
+Backup and restore procedures. 
+
+Security assumptions. 
+
+Known limitations. 
+
+Documentation must match the implemented repository, not planned future behavior. 
+
+21. Release Documentation 
+
+For every completed version, create or update a release note under a consistent path such as: 
+
+docs/releases/v[VERSION].md 
+
+Each release note should include: 
+
+Version and date. 
+
+Objective. 
+
+Features added. 
+
+Files and major modules changed. 
+
+Database migrations. 
+
+API changes. 
+
+Frontend changes. 
+
+Container and configuration changes. 
+
+Security changes. 
+
+Tests and validation commands with results. 
+
+Known issues. 
+
+Manual verification steps. 
+
+Suggested commit message. 
+
+Suggested Git tag. 
+
+22. Release Snapshot Rules 
+
+When the project owner requests a release archive, Codex may create a clean ZIP snapshot of the current working directory. The archive must not replace Git history. 
+
+Exclude at minimum: 
+
+.git/ 
+
+.env 
+
+.env.* 
+
+node_modules/ 
+
+.venv/ 
+
+venv/ 
+
+__pycache__/ 
+
+.pytest_cache/ 
+
+.mypy_cache/ 
+
+.ruff_cache/ 
+
+coverage/ 
+
+dist/ 
+
+build/ 
+
+database volumes 
+
+uploaded private files 
+
+backup files containing real data 
+
+secrets 
+
+temporary files 
+
+IDE caches 
+
+Use the filename: 
+
+Pi-Pantry-v[VERSION].zip 
+
+23. Raspberry Pi and Resource Constraints 
+
+Target Raspberry Pi 4 or newer with ARM64 Linux. 
+
+Prefer SSD-backed storage over microSD for database use. 
+
+Keep idle memory and CPU use reasonable. 
+
+Avoid unnecessary background processes. 
+
+Avoid computationally expensive AI models. 
+
+Use pagination and bounded operations. 
+
+Avoid unbounded import queues or downloads. 
+
+Document minimum and recommended hardware assumptions. 
+
+Develop on macOS or another workstation, then deploy containers to the Raspberry Pi. 
+
+24. Actions Requiring Owner Approval 
+
+Codex must request approval before: 
+
+Changing the approved technology stack. 
+
+Adding a paid service, external hosted service, or public exposure. 
+
+Changing authentication or trust-boundary architecture. 
+
+Adding a new long-running infrastructure service. 
+
+Performing destructive database migrations. 
+
+Deleting substantial existing functionality. 
+
+Changing the Docker network exposure model. 
+
+Running commands requiring `sudo`. 
+
+Running destructive Docker cleanup commands. 
+
+Modifying files outside the repository. 
+
+Making assumptions that materially change product behavior. 
+
+25. Prohibited Actions 
+
+Do not commit or push. 
+
+Do not expose PostgreSQL publicly. 
+
+Do not expose the application directly to the public internet unless explicitly authorized. 
+
+Do not hardcode secrets. 
+
+Do not bypass tests to force a successful build. 
+
+Do not disable security controls merely to make a feature work. 
+
+Do not silently change the SDS or work-order requirements. 
+
+Do not claim completion with failing acceptance criteria. 
+
+Do not create fake test results or fabricated command output. 
+
+Do not overwrite unrelated owner work. 
+
+Do not use destructive cleanup commands without explicit authorization. 
+
+26. Required Completion Report 
+
+At the end of every implementation session, Codex must report: 
+
+Version implemented. 
+
+Objective completed. 
+
+Summary of architecture and behavior changes. 
+
+Files created. 
+
+Files modified. 
+
+Files deleted, with justification. 
+
+Database migrations added. 
+
+API changes. 
+
+Frontend changes. 
+
+Container and configuration changes. 
+
+New dependencies and why they were required. 
+
+Security considerations. 
+
+Commands executed. 
+
+Test and validation results. 
+
+Acceptance criteria status. 
+
+Known issues or blocked items. 
+
+Manual verification steps for the project owner. 
+
+Suggested Git commit message. 
+
+Suggested Git tag. 
+
+Recommended next work order, without implementing it. 
+
+27. Standard Completion Report Template 
+
+# Pi Pantry Release Completion Report 
+
+ 
+
+Version: 
+
+Work order: 
+
+Status: Complete / Partial / Blocked 
+
+ 
+
+## Objective 
+
+[Summary] 
+
+ 
+
+## Changes 
+
+- [Change] 
+
+- [Change] 
+
+ 
+
+## Files Created 
+
+- [Path] 
+
+ 
+
+## Files Modified 
+
+- [Path] 
+
+ 
+
+## Database Migrations 
+
+- [Migration or None] 
+
+ 
+
+## API Changes 
+
+- [Endpoint or None] 
+
+ 
+
+## Frontend Changes 
+
+- [Change or None] 
+
+ 
+
+## Container and Configuration Changes 
+
+- [Change or None] 
+
+ 
+
+## Dependencies Added 
+
+- [Dependency and reason or None] 
+
+ 
+
+## Security Review 
+
+- [Summary] 
+
+ 
+
+## Validation Executed 
+
+- [Command]: PASS / FAIL / NOT RUN 
+
+- [Command]: PASS / FAIL / NOT RUN 
+
+ 
+
+## Acceptance Criteria 
+
+- [Criterion]: PASS / FAIL / BLOCKED / N/A 
+
+ 
+
+## Known Issues 
+
+- [Issue or None] 
+
+ 
+
+## Manual Verification 
+
+1. [Step] 
+
+2. [Step] 
+
+ 
+
+## Suggested Git Commit 
+
+[Commit message] 
+
+ 
+
+## Suggested Git Tag 
+
+v[VERSION] 
+
+ 
+
+## Next Work Order 
+
+[Version only; do not implement] 
+
+28. Recommended Codex Interaction Pattern 
+
+Open the Pi Pantry repository root in VS Code. 
+
+Start a fresh Codex conversation for the selected release. 
+
+Attach or place the Universal Instructions, SDS, and selected Work Order in the repository. 
+
+Send the standard opening prompt. 
+
+Review Codex's understanding, questions, and implementation plan. 
+
+Answer only material questions. 
+
+Allow Codex to edit the existing repository. 
+
+Review the diff in VS Code. 
+
+Run the application and manual checks. 
+
+Request fixes until acceptance criteria pass. 
+
+Perform Git add, commit, tag, and push manually. 
+
+Begin the next work order only after the current release is stable. 
+
+29. Final Operating Principle 
+
+Codex is the implementation engineer. The SDS defines the product architecture. The selected Work Order defines the current release. This Universal Instruction Set defines permanent engineering behavior. The project owner retains final authority over requirements, approval decisions, Git history, and releases. 
