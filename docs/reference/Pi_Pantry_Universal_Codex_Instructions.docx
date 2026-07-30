@@ -831,6 +831,8 @@ Begin the next work order only after the current release is stable.
 
 ALWAYS follow `docs/design/UI_UX_GUIDE.md` and use `docs/design/PI_PANTRY_UI_CONCEPT_1.png` as the approved visual reference for all frontend work. Preserve Pi Pantry's Fresh & Natural design system, including its green accents, bright surfaces, generous white space, rounded cards, recipe-focused imagery, mobile-first responsiveness, consistent components, and accessibility requirements. Do not introduce a conflicting visual style or redesign unrelated screens unless the current work order explicitly requires it.
 
+ALWAYS Follow the Recipe Image Policy: prioritize user uploads, safely extracted imported recipe images, and category-based placeholders. Never search for or download arbitrary copyrighted images, never permit broken-image states, and follow `docs/design/UI_UX_GUIDE.md` for all image presentation.
+
 
 29. Final Operating Principle 
 
