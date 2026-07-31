@@ -4,11 +4,11 @@ Pi Pantry is an open-source, self-hosted recipe discovery and personal recipe li
 
 ## Current Status
 
-- Current version: `0.0.0`
-- Development status: Project initialization
-- First planned release: `v0.1.0`
+- Current version: `0.1.0`
+- Development status: Foundation release implementation
+- First release: `v0.1.0`
 
-## Planned Technology Stack
+## Technology Stack
 
 - React
 - TypeScript
@@ -31,4 +31,11 @@ Pi Pantry is an open-source, self-hosted recipe discovery and personal recipe li
 
 ## Deployment Target
 
-Pi Pantry is intended to run on an ARM64 Raspberry Pi, preferably using SSD storage. Remote access will be restricted through NetBird.
+Pi Pantry is intended to run on an ARM64 Raspberry Pi, preferably using SSD storage. Remote access is designed to be enabled through host-level NetBird configuration outside the application.
+
+## Getting Started
+
+1. Copy `.env.example` to `.env`.
+2. Run `docker compose config`.
+3. Run `docker compose up --build`.
+4. Open `http://localhost`.

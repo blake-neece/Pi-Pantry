@@ -1,0 +1,31 @@
+# Ignore Git metadata and local configuration
+.git
+.env
+.env.*
+
+# Python virtualenvs and caches
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies and build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Build artifacts
+build/
+dist/
+
+# Logs and runtime files
+*.log
+*.sqlite3
+
+# Editor and system files
+.DS_Store
+.idea/
+.vscode/

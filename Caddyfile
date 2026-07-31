@@ -1,0 +1,17 @@
+:80
+
+route /api/* {
+    reverse_proxy api:8000
+}
+
+route {
+    root * /usr/share/caddy
+    try_files {path} /index.html
+    file_server
+}
+
+header {
+    X-Frame-Options "DENY"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "no-referrer-when-downgrade"
+}
